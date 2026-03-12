@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products - 11x</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* --- Animations --- */
+    .fade-up, .fade-left, .fade-right {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+    }
+    .fade-left {
+      transform: translateX(-60px);
+    }
+    .fade-right {
+      transform: translateX(60px);
+    }
+    .show {
+      opacity: 1 !important;
+      transform: translateX(0) translateY(0) !important;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(0,0,0,0.8);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .logo-box {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(to right, #4f46e5, #06b6d4, #10b981);
+      border-radius: 6px;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      text-transform: capitalize;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+    nav a:hover {
+      color: #22d3ee;
+    }
+    .btn {
+      padding: 0.5rem 1rem;
+      background: linear-gradient(to right, #4f46e5, #06b6d4);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 1001;
+    }
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #fff;
+      margin: 3px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero {
+      padding-top: 6rem;
+      text-align: center;
+    }
+    .tagline {
+      font-size: 0.9rem;
+      color: #bbb;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+    h1, h2 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 2rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, #6366f1, #22d3ee, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-secondary {
+      padding: 0.9rem 1.8rem;
+      background: transparent;
+      border: 1px solid #444;
+      border-radius: 12px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: #22d3ee;
+      transform: scale(1.03);
+    }
+    
+    /* New Styles for Products Page */
+    .section-title {
+      font-size: 0.9rem;
+      color: #22d3ee;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    
+    .products-filter {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      padding: 0.6rem 1.2rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      color: #aaa;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(to right, #4f46e5, #06b6d4);
+      color: white;
+      border-color: transparent;
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .product-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(34, 211, 238, 0.1);
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+    
+    .product-image {
+      height: 200px;
+      background: linear-gradient(45deg, #0f172a, #1e293b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .product-image::before {
+      content: '';
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      background: linear-gradient(to right, transparent, rgba(34, 211, 238, 0.1), transparent);
+      transform: translateX(-100%) rotate(45deg);
+      transition: transform 0.6s ease;
+    }
+    
+    .product-card:hover .product-image::before {
+      transform: translateX(100%) rotate(45deg);
+    }
+    
+    .product-content {
+      padding: 1.5rem;
+    }
+    
+    .product-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .product-description {
+      color: #aaa;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    
+    .product-features {
+      margin-bottom: 1.5rem;
+    }
+    
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+    
+    .product-meta {
+      display: flex;
+      justify-content: flex-end; /* Changed from space-between to flex-end */
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+    
+    .product-price {
+      font-weight: 600;
+      font-size: 1.2rem;
+      background: linear-gradient(to right, #22d3ee, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: none; /* Hide the price */
+    }
+    
+    .product-cta {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .btn-small {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+    
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #4f46e5;
+      color: #4f46e5;
+    }
+    
+    .btn-outline:hover {
+      background: #4f46e5;
+      color: white;
+    }
+    
+    .testimonials-section {
+      background: rgba(255,255,255,0.02);
+      border-radius: 16px;
+      padding: 3rem;
+      margin: 4rem 0;
+    }
+    
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .testimonial-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    
+    .testimonial-text {
+      color: #ccc;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(to right, #4f46e5, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    .author-details h4 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .author-details p {
+      color: #aaa;
+      font-size: 0.85rem;
+    }
+    
+    /* FAQ Section Styles */
+    .faq-container {
+      max-width: 800px;
+      margin: 2rem auto 0;
+    }
+    .faq-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .faq-question {
+      padding: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .faq-question:hover {
+      background: rgba(255,255,255,0.05);
+    }
+    .faq-answer {
+      padding: 0 1.2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      color: #aaa;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding: 0 1.2rem 1.2rem;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+    
+    footer {
+      padding: 4rem 2rem 2rem;
+      background: rgba(0,0,0,0.5);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 4rem;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 250px;
+        height: 100vh;
+        background: rgba(0,0,0,0.95);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 5rem 2rem 2rem;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+      }
+      .nav-menu.active {
+        transform: translateX(0);
+      }
+      .nav-menu a {
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+      }
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <header class="fade-down">
+    <div class="logo fade-left">
+      <div class="logo-box"></div>
+      <span>11x</span>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#technologies">Technologies</a>
+      <a href="index.html#about">About Us</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#careers">Careers</a>
+      <a href="PRODUCTS.html">Products</a>
+      <a href="CONTACT.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <section class="hero fade-up">
+    <p class="section-title">Our Product Suite</p>
+    <h1>Enterprise-grade solutions for <span class="gradient-text">digital transformation</span></h1>
+    <p style="color: #aaa; max-width: 700px; margin: 0 auto;">
+      Discover our suite of powerful tools designed to streamline operations, enhance security, and drive innovation for businesses of all sizes.
+    </p>
+    <div class="products-filter">
+      <button class="filter-btn active" data-filter="all">All Products</button>
+      <button class="filter-btn" data-filter="web">Web Applications</button>
+      <button class="filter-btn" data-filter="standalone">Standalone Systems</button>
+    </div>
+  </section>
+
+  <section class="products-grid">
+    <!-- Product 1: 11x Travel Agency Suite -->
+    <div class="product-card fade-up" data-category="web">
+      <div class="product-image">
+        <i data-lucide="globe" style="font-size: 3rem; color: #22d3ee;"></i>
+      </div>
+      <div class="product-content">
+        <h3 class="product-title"><i data-lucide="globe" style="color: #22d3ee;"></i>11x Travel Agency Suite</h3>
+        <p class="product-description">
+          A comprehensive web-based travel management solution with booking systems, itinerary planning, and customer management.
+        </p>
+        <div class="product-features">
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Flight and hotel booking system</div>
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Customer relationship management</div>
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Multi-currency payment processing</div>
+        </div>
+        <div class="product-meta">
+          <div class="product-cta">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2: 11x Gym Sports Club Management System -->
+    <div class="product-card fade-up" data-category="standalone">
+      <div class="product-image">
+        <i data-lucide="dumbbell" style="font-size: 3rem; color: #10b981;"></i>
+      </div>
+      <div class="product-content">
+        <h3 class="product-title"><i data-lucide="dumbbell" style="color: #10b981;"></i> 11x Gym & Sports Club Management</h3>
+        <p class="product-description">
+          Standalone management system for fitness centers with member tracking, class scheduling, and billing capabilities.
+        </p>
+        <div class="product-features">
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Member attendance tracking</div>
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Class and trainer scheduling</div>
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Payment and billing automation</div>
+        </div>
+        <div class="product-meta">
+          <div class="product-cta">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3: REDx Food Ordering System -->
+    <div class="product-card fade-up" data-category="web">
+      <div class="product-image">
+        <i data-lucide="utensils" style="font-size: 3rem; color: #6366f1;"></i>
+      </div>
+      <div class="product-content">
+        <h3 class="product-title"><i data-lucide="utensils" style="color: #6366f1;"></i> REDx Food Ordering System</h3>
+        <p class="product-description">
+          Web-based food ordering and delivery management platform for restaurants and food service businesses.
+        </p>
+        <div class="product-features">
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Online menu management</div>
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Order tracking system</div>
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Delivery route optimization</div>
+        </div>
+        <div class="product-meta">
+          <div class="product-cta">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4: 11x QR Based Restaurant Suite -->
+    <div class="product-card fade-up" data-category="web">
+      <div class="product-image">
+        <i data-lucide="qrcode" style="font-size: 3rem; color: #f59e0b;"></i>
+      </div>
+      <div class="product-content">
+        <h3 class="product-title"><i data-lucide="qrcode" style="color: #f59e0b;"></i> 11x QR Based Restaurant Suite</h3>
+        <p class="product-description">
+          Contactless dining solution with QR code menus, mobile ordering, and digital payment processing.
+        </p>
+        <div class="product-features">
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> QR code menu system</div>
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Table management</div>
+          <div class="feature"><i data-lucide="check" style="color: #10b981;"></i> Integrated payment processing</div>
+        </div>
+        <div class="product-meta">
+          <div class="product-cta">        
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="fade-up">
+    <p class="section-title">Frequently Asked Questions</p>
+    <h2 style="text-align: center;">Everything you need to know</h2>
+    
+    <div class="faq-container">
+      <!-- FAQ Item 1 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          What industries do you specialize in?
+          <i class="faq-icon" data-lucide="chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          We work with clients across various industries including finance, healthcare, retail, technology, and education. Our solutions are tailored to meet the specific needs and compliance requirements of each sector.
+        </div>
+      </div>
+      
+      <!-- FAQ Item 2 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          How long does a typical project take?
+          <i class="faq-icon" data-lucide="chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          Project timelines vary based on complexity and scope. A simple website might take 2-4 weeks, while a comprehensive enterprise solution could take 3-6 months. We provide detailed timelines after our initial consultation.
+        </div>
+      </div>
+      
+      <!-- FAQ Item 3 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          Do you provide ongoing support after project completion?
+          <i class="faq-icon" data-lucide="chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          Yes, we offer various support packages to ensure your systems remain up-to-date, secure, and functioning optimally. Our support plans include regular maintenance, security updates, and technical assistance.
+        </div>
+      </div>
+      
+      <!-- FAQ Item 4 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          What is your pricing structure?
+          <i class="faq-icon" data-lucide="chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          We offer both project-based pricing and retainer models depending on your needs. For products, we have subscription-based pricing with different tiers to accommodate businesses of all sizes.
+        </div>
+      </div>
+      
+      <!-- FAQ Item 5 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          How do you ensure data security and privacy?
+          <i class="faq-icon" data-lucide="chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          We implement industry-standard security protocols including encryption, regular security audits, access controls, and compliance with relevant regulations like GDPR and HIPAA where applicable.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fade-up">
+    <p style="color: #666; font-size: 0.9rem;">© <span id="year"></span> 11x. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+        navMenu.classList.remove('active');
+      }
+    });
+
+    // IntersectionObserver animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, {threshold: 0.2});
+
+    document.querySelectorAll('.fade-up, .fade-left, .fade-right, .fade-down').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Product filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+    
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.getAttribute('data-filter');
+        
+        // Update active button
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        
+        // Filter products
+        productCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // FAQ toggle functionality
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

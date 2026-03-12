@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11x - Beyond 10X Enterprise IT Solutions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- CDN for technology icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* --- Animations --- */
+    .fade-up, .fade-left, .fade-right {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+    }
+    .fade-left {
+      transform: translateX(-60px);
+    }
+    .fade-right {
+      transform: translateX(60px);
+    }
+    .show {
+      opacity: 1 !important;
+      transform: translateX(0) translateY(0) !important;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(0,0,0,0.8);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .logo img {
+      height: 32px;
+      width: auto;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 1001;
+    }
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #fff;
+      margin: 3px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      text-transform: capitalize;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+    nav a:hover {
+      color: #22d3ee;
+    }
+    .btn {
+      padding: 0.5rem 1rem;
+      background: linear-gradient(to right, #4f46e5, #06b6d4);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    section {
+      padding: 3rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-top: 4rem;
+    }
+    .tagline {
+      font-size: 0.9rem;
+      color: #bbb;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+    h1, h2 {
+      font-size: 2rem;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.8rem;
+    }
+
+    #about_us {
+      text-align: center;
+    }
+    .about1{
+      text-align: center;
+    }
+    .gradient-text {
+      background: linear-gradient(to right, #6366f1, #22d3ee, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .btn-secondary {
+      padding: 0.9rem 1.8rem;
+      background: transparent;
+      border: 1px solid #444;
+      border-radius: 12px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: #22d3ee;
+      transform: scale(1.03);
+    }
+    .dashboard {
+      background: rgba(255,255,255,0.05);
+      padding: 1.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .dashboard h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .chart-container {
+      height: 200px;
+      margin-top: 1rem;
+    }
+    .contact-form {
+      background: rgba(255,255,255,0.03);
+      padding: 1.5rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      max-width: 500px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: white;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+    .success-message {
+      padding: 2rem;
+      border-radius: 16px;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.4);
+      text-align: center;
+    }
+    footer {
+      padding: 3rem 1rem 2rem;
+      background: rgba(0,0,0,0.5);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    
+    /* New Styles */
+    .section-title {
+      font-size: 0.9rem;
+      color: #22d3ee;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .service-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .service-card:hover {
+      background: rgba(255,255,255,0.05);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .service-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    .service-card p {
+      color: #aaa;
+      margin-bottom: 1.5rem;
+    }
+    .learn-more {
+      display: flex;
+      align-items: column;
+      color: #22d3ee;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .about-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .about-image {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .internship-card, .career-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .internship-card h3, .career-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    .apply-btn {
+      margin-top: 1rem;
+    }
+    
+    /* FAQ Section Styles */
+    .faq-container {
+      max-width: 800px;
+      margin: 2rem auto 0;
+    }
+    .faq-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .faq-question {
+      padding: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .faq-question:hover {
+      background: rgba(255,255,255,0.05);
+    }
+    .faq-answer {
+      padding: 0 1.2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      color: #aaa;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding: 0 1.2rem 1.2rem;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+    
+    /* Technologies Section Styles */
+    .technologies-section {
+      overflow: hidden;
+      position: relative;
+      padding: 3rem 0;
+    }
+    
+    .technologies-scroll-container {
+      display: flex;
+      width: max-content;
+      animation: scroll-horizontally 30s linear infinite;
+      padding: 2rem 0;
+    }
+    
+    .technologies-grid {
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+    }
+    
+    .tech-card {
+      flex: 0 0 auto;
+      width: 140px;
+      height: 140px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    @keyframes scroll-horizontally {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    
+    /* Pause animation on hover */
+    .technologies-scroll-container:hover {
+      animation-play-state: paused;
+    }
+    
+    .tech-card:hover {
+      background: rgba(255,255,255,0.05);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .tech-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+    .tech-card:hover .tech-icon {
+      color: #22d3ee;
+      transform: scale(1.1);
+    }
+    .tech-name {
+      font-size: 0.9rem;
+      color: #aaa;
+      font-weight: 500;
+    }
+    
+    
+    @media (min-width: 768px) {
+      section {
+        padding: 4rem 2rem;
+      }
+      .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        padding-top: 6rem;
+      }
+      h1, h2 {
+        font-size: 2.5rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .about-section {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+      }
+      .about-image {
+        height: 400px;
+      }
+      .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+    }
+    
+    @media (max-width: 767px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 250px;
+        height: 100vh;
+        background: rgba(0,0,0,0.95);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 5rem 2rem 2rem;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+      }
+      .nav-menu.active {
+        transform: translateX(0);
+      }
+      .nav-menu a {
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      /* Improved mobile spacing */
+      section {
+        padding: 2rem 1rem;
+      }
+
+      /* Better mobile text sizing */
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+      
+      /* Better service card spacing on mobile */
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      
+      /* Technologies section mobile improvements */
+      .technologies-grid {
+        gap: 1rem;
+      }
+      
+      .tech-card {
+        width: 120px;
+        height: 120px;
+        padding: 1rem;
+      }
+      
+      .tech-icon {
+        font-size: 2rem;
+      }
+      
+      /* FAQ improvements for mobile */
+      .faq-question {
+        padding: 1rem;
+        font-size: 0.95rem;
+      }
+      
+      .faq-answer {
+        padding: 0 1rem;
+        font-size: 0.9rem;
+      }
+      
+      .faq-item.active .faq-answer {
+        padding: 0 1rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="fade-down">
+    <div class="logo fade-left">
+      <img src="logo final.png" alt="11x Logo">
+      <span>ElevenX softwares</span>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav-menu">
+      <a href="#services">Services</a>
+      <a href="#technologies">Technologies</a>
+      <a href="#about">About Us</a>
+      <a href="#faq">FAQ</a>
+      <a href="#careers">Careers</a>
+      <a href="PRODUCTS.html">Products</a>
+      <button class="btn" id="contact">Contact Us</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="fade-left">
+      <p class="tagline">ENTERPRISE IT • AI • CLOUD • SECURITY</p>
+      <h1>We engineer <span class="gradient-text">award-winning</span> digital systems.</h1>
+      <p style="color: #aaa; max-width: 500px;">
+        11x is an elite IT consultancy building scalable platforms, secure cloud architectures, and human-centered software.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn" style="padding: 0.9rem 1.8rem;" id="technologiesBtn">Our Products</button>
+      </div>
+      <script>
+        const products = document.getElementById('technologiesBtn').onclick = function() { window.location.href="PRODUCTS.html"};
+      </script>
+    </div>
+  </section>
+
+  <section id="services" class="fade-up">
+    <p class="section-title">What We Offer</p>
+    <h2>Practical IT solutions for growing businesses</h2>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon"><i data-lucide="monitor"></i></div>
+        <h3>Website Development</h3>
+        <p>Professional websites and landing pages built with modern frameworks.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon"><i data-lucide="cpu"></i></div>
+        <h3>IT Support</h3>
+        <p>Managed IT services for small businesses.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon"><i data-lucide="database"></i></div>
+        <h3>Data Migration</h3>
+        <p>Seamless transfer of data between systems.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon"><i data-lucide="shield-check"></i></div>
+        <h3>Enterprise Systems</h3>
+        <p>Complete Business solutions.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon"><i data-lucide="shopping-cart"></i></div>
+        <h3>E-commerce Setup</h3>
+        <p>Complete online store setup.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon"><i data-lucide="smartphone"></i></div>
+        <h3>Business Apps</h3>
+        <p>Custom applications for business automation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technologies Section -->
+  <section id="technologies" class="technologies-section fade-up">
+    <p class="section-title">Our Expertise</p>
+    <h2 style="text-align: center;">Technologies We Master</h2>
+    
+    <div class="technologies-scroll-container">
+      <div class="technologies-grid">
+        <!-- Frontend Technologies -->
+        <div class="tech-card">
+          <i class="devicon-html5-plain tech-icon"></i>
+          <span class="tech-name">HTML5</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-css3-plain tech-icon"></i>
+          <span class="tech-name">CSS3</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-javascript-plain tech-icon"></i>
+          <span class="tech-name">JavaScript</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-react-original tech-icon"></i>
+          <span class="tech-name">React</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-vuejs-plain tech-icon"></i>
+          <span class="tech-name">Vue.js</span>
+        </div>
+        
+        <!-- Backend Technologies -->
+        <div class="tech-card">
+          <i class="devicon-python-plain tech-icon"></i>
+          <span class="tech-name">Python</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-php-plain tech-icon"></i>
+          <span class="tech-name">PHP</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-laravel-plain tech-icon"></i>
+          <span class="tech-name">Laravel</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-java-plain tech-icon"></i>
+          <span class="tech-name">Java</span>
+        </div>
+        
+        <!-- Database Technologies -->
+        <div class="tech-card">
+          <i class="devicon-mysql-plain tech-icon"></i>
+          <span class="tech-name">MySQL</span>
+        </div>
+        
+        <!-- Additional Technology -->
+        <div class="tech-card">
+          <i class="devicon-csharp-plain tech-icon"></i>
+          <span class="tech-name">C#</span>
+        </div>
+        
+        <!-- Duplicate the set for seamless looping -->
+        <div class="tech-card">
+          <i class="devicon-html5-plain tech-icon"></i>
+          <span class="tech-name">HTML5</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-css3-plain tech-icon"></i>
+          <span class="tech-name">CSS3</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-javascript-plain tech-icon"></i>
+          <span class="tech-name">JavaScript</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-react-original tech-icon"></i>
+          <span class="tech-name">React</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-vuejs-plain tech-icon"></i>
+          <span class="tech-name">Vue.js</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-python-plain tech-icon"></i>
+          <span class="tech-name">Python</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-php-plain tech-icon"></i>
+          <span class="tech-name">PHP</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-laravel-plain tech-icon"></i>
+          <span class="tech-name">Laravel</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-java-plain tech-icon"></i>
+          <span class="tech-name">Java</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-mysql-plain tech-icon"></i>
+          <span class="tech-name">MySQL</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-csharp-plain tech-icon"></i>
+          <span class="tech-name">C#</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="background: rgba(255,255,255,0.02);" class="fade-up">
+    <div class="about-section">
+      <div>
+        <p class="section-title">Our Story</p>
+        <h2 id="about_us">Innovating at the intersection of technology and business</h2>
+        <p style="color: #aaa;">
+          Founded in 2025, 11x has rapidly evolved into a dedicated IT consultancy.
+          Our mission is to deliver cutting-edge technology solutions that drive real business results.
+          With a team of experienced professionals, we specialize in creating tailored solutions that meet the unique needs of our clients.
+          From startups to established enterprises, we are committed to empowering businesses with innovative tools and strategies.
+          At 11x, we believe in fostering long-term partnerships and delivering measurable value to our clients.
+        </p>
+        <br>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+             alt="11x Team Collaboration" 
+             style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+      </div>
+    </div>
+  </section>
+
+  <section id="careers" style="background: rgba(255,255,255,0.02); text-align: center; padding: 4rem 1rem;" class="fade-up">
+    <p class="section-title">Build Your Future</p>
+    <h2>Career Opportunities</h2>
+    <p style="color: #aaa; max-width: 600px; margin: 1rem auto 2rem;">
+      At the moment, we do not have any open positions. Please check back later.
+    </p>
+    <div style="display: inline-block; padding: 2rem; background: rgba(255,255,255,0.05); border-radius: 12px; color: #fff;">
+      <i data-lucide="alert-circle" style="font-size: 3rem; color: #f87171;"></i>
+      <h3 style="margin-top: 1rem; font-size: 1.4rem;">No Careers Available</h3>
+      <p style="color: #aaa; max-width: 400px; margin: 0.5rem auto 0;">
+        We're not hiring at the moment. Stay tuned for future openings!
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="fade-up">
+    <p class="section-title">Frequently Asked Questions</p>
+    <h2 style="text-align: center;">Everything you need to know</h2>
+    
+    <div class="faq-container">
+      <!-- FAQ Item 1 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          What industries do you specialize in?
+          <i class="faq-icon" data-lucide="chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          We work with clients across various industries including finance, healthcare, retail, technology, and education. Our solutions are tailored to meet the specific needs and compliance requirements of each sector.
+        </div>
+      </div>
+      
+      <!-- FAQ Item 2 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          How long does a typical project take?
+          <i class="faq-icon" data-lucide="chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          Project timelines vary based on complexity and scope. A simple website might take 2-4 weeks, while a comprehensive enterprise solution could take 3-6 months. We provide detailed timelines after our initial consultation.
+        </div>
+      </div>
+      
+      <!-- FAQ Item 3 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          Do you provide ongoing support after project completion?
+          <i class="faq-icon" data-lucide="chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          Yes, we offer various support packages to ensure your systems remain up-to-date, secure, and functioning optimally. Our support plans include regular maintenance, security updates, and technical assistance.
+        </div>
+      </div>
+      
+      <!-- FAQ Item 4 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          What is your pricing structure?
+          <i class="faq-icon" data-lucide="chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          We offer both project-based pricing and retainer models depending on your needs. For products, we have subscription-based pricing with different tiers to accommodate businesses of all sizes.
+        </div>
+      </div>
+      
+      <!-- FAQ Item 5 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          How do you ensure data security and privacy?
+          <i class="faq-icon" data-lucide="chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          We implement industry-standard security protocols including encryption, regular security audits, access controls, and compliance with relevant regulations like GDPR and HIPAA where applicable.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fade-up">
+    <p style="color: #666; font-size: 0.9rem;">© <span id="year"></span> 11x. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+  
+      /* =========================
+         Initialize Lucide Icons
+      ========================= */
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+  
+      /* =========================
+         Set Current Year
+      ========================= */
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+  
+      /* =========================
+         Hamburger Menu Logic
+      ========================= */
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+  
+      if (hamburger && navMenu) {
+        // Toggle menu
+        hamburger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle("active");
+        });
+  
+        // Prevent closing when clicking inside menu
+        navMenu.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+  
+        // Close menu when clicking outside
+        document.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+        });
+      }
+  
+      /* =========================
+         Button Navigation
+      ========================= */
+      const contactBtn = document.getElementById("contact");
+      if (contactBtn) {
+        contactBtn.addEventListener("click", () => {
+          window.location.href = "CONTACT.html";
+        });
+      }
+  
+      const technologiesBtn = document.getElementById("technologiesBtn");
+      const technologiesSection = document.getElementById("technologies");
+  
+      if (technologiesBtn && technologiesSection) {
+        technologiesBtn.addEventListener("click", () => {
+          technologiesSection.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+  
+      /* =========================
+         Intersection Observer Animations
+      ========================= */
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+  
+      document
+        .querySelectorAll(".fade-up, .fade-left, .fade-right, .fade-down")
+        .forEach((el) => observer.observe(el));
+  
+      /* =========================
+         Smooth Scrolling for Anchor Links
+      ========================= */
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+  
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+  
+          if (navMenu) {
+            navMenu.classList.remove("active");
+          }
+        });
+      });
+  
+      /* =========================
+         FAQ Accordion
+      ========================= */
+      document.querySelectorAll(".faq-question").forEach((question) => {
+        question.addEventListener("click", () => {
+          const item = question.parentElement;
+          item.classList.toggle("active");
+        });
+      });
+  
+    });
+  </script>
+  
+</body>
+</html>
